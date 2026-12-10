@@ -17,6 +17,7 @@
 ../rtl/program_counter.sv
 ../rtl/reg_file.sv
 ../rtl/bht.sv
+../rtl/local_history.sv
 ../rtl/gshare.sv
 ../rtl/mux_sel.sv
 ../rtl/selection_predictor.sv

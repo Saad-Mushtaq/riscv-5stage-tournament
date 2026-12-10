@@ -86,20 +86,23 @@ module top(
     logic mispredict_i;
     logic exe_br_taken;
 
-    logic [5:0] index_ght_out;
-    logic [5:0] index_lht_out;
+    logic [7:0] index_ght_out;
+    logic [7:0] index_lht_out;
 
-    logic [5:0] index_ght_out_reg_if;
-    logic [5:0] index_lht_out_reg_if;
+    logic [7:0] index_ght_out_reg_if;
+    logic [7:0] index_lht_out_reg_if;
 
-    logic [5:0] index_ght_out_reg_id;
-    logic [5:0] index_lht_out_reg_id;
+    logic [7:0] index_ght_out_reg_id;
+    logic [7:0] index_lht_out_reg_id;
 
     logic [31:0] target_address;
     logic [31:0] target_address_reg_if;
     logic [31:0] target_address_reg_id;
     logic [31:0] exe_target;
     logic [31:0] fwd_mem;
+    logic [1:0] gl_predicted;
+    logic [1:0] gl_predicted_reg_if;
+    logic [1:0] gl_predicted_reg_id;
     logic br_predicted;
     logic br_predicted_reg_if;
     logic br_predicted_reg_id;
@@ -218,9 +221,11 @@ module top(
     .exe_br_taken_i(exe_br_taken),
     .exe_index_gbht_i(index_ght_out_reg_id),
     .exe_index_lbht_i(index_lht_out_reg_id),
+    .exe_gl_predicted_i(gl_predicted_reg_id),
     .pre_target_addr_o(target_address), 
     .index_ght_o(index_ght_out),
     .index_lht_o(index_lht_out),
+    .gl_predicted_o(gl_predicted),
     .imem_mux_sel(br_predicted)
     );
 
@@ -240,6 +245,7 @@ module top(
         .index_ght_out(index_ght_out),
         .index_lht_out(index_lht_out),
         .br_predicted(br_predicted),
+        .gl_predicted(gl_predicted),
         .target_address(target_address),
         .instruction_reg_if(instruction_reg_if),
         .funct3_reg_if(funct3_reg_if),
@@ -247,6 +253,7 @@ module top(
         .index_ght_out_reg_if(index_ght_out_reg_if),
         .index_lht_out_reg_if(index_lht_out_reg_if),
         .br_predicted_reg_if(br_predicted_reg_if),
+        .gl_predicted_reg_if(gl_predicted_reg_if),
         .target_address_reg_if(target_address_reg_if)
         );
 
@@ -303,6 +310,7 @@ module top(
         .index_ght_out(index_ght_out_reg_if),
         .index_lht_out(index_lht_out_reg_if),
         .br_predicted(br_predicted_reg_if),
+        .gl_predicted(gl_predicted_reg_if),
         .target_address(target_address_reg_if),
         .BrUn_reg_id(BrUn_reg_id),
         .RegWEn_reg_id(RegWEn_reg_id),
@@ -325,6 +333,7 @@ module top(
         .index_ght_out_reg_id(index_ght_out_reg_id),
         .index_lht_out_reg_id(index_lht_out_reg_id),
         .br_predicted_reg_id(br_predicted_reg_id),
+        .gl_predicted_reg_id(gl_predicted_reg_id),
         .target_address_reg_id(target_address_reg_id),
         .opcode_reg_id(opcode_reg_id)
     );

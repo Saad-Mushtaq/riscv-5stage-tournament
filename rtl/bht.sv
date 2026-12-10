@@ -3,10 +3,10 @@ module bht #(
 ) (
     input clk_i,
     input rst_i,
-    input [5:0] exe_index_i,
+    input [7:0] exe_index_i,
     input [6:0] exec_op_i,
     input [6:0] op_i,
-    input [5:0] index_i,
+    input [7:0] index_i,
     input logic br_taken_i,
     output logic br_predicted_o
 );
