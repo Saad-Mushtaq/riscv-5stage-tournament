@@ -26,6 +26,7 @@ module decode_reg (
     input [5:0] index_ght_out,
     input [5:0] index_lht_out,
     input br_predicted,
+    input [31:0] target_address,
     input [6:0] opcode,
     output logic BrUn_reg_id,
     output logic RegWEn_reg_id,
@@ -47,6 +48,7 @@ module decode_reg (
     output logic br_flag_out_reg_id,
     output logic [5:0] index_ght_out_reg_id,
     output logic [5:0] index_lht_out_reg_id,
+    output logic [31:0] target_address_reg_id,
     output logic br_predicted_reg_id,
     output logic [6:0] opcode_reg_id
 );
@@ -76,6 +78,7 @@ begin
         index_ght_out_reg_id<=0;
         index_lht_out_reg_id<=0;
         br_predicted_reg_id<=0;
+        target_address_reg_id<=0;
         opcode_reg_id<=0;
     end
 
@@ -102,6 +105,7 @@ begin
         index_ght_out_reg_id<=0;
         index_lht_out_reg_id<=0;
         br_predicted_reg_id<=0;
+        target_address_reg_id<=0;
         opcode_reg_id<=0;
     end
 
@@ -128,6 +132,7 @@ begin
         index_ght_out_reg_id<=index_ght_out;
         index_lht_out_reg_id<=index_lht_out;
         br_predicted_reg_id<=br_predicted;
+        target_address_reg_id<=target_address;
         opcode_reg_id<=opcode;
     end
 end

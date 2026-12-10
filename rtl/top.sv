@@ -96,6 +96,10 @@ module top(
     logic [5:0] index_lht_out_reg_id;
 
     logic [31:0] target_address;
+    logic [31:0] target_address_reg_if;
+    logic [31:0] target_address_reg_id;
+    logic [31:0] exe_target;
+    logic [31:0] fwd_mem;
     logic br_predicted;
     logic br_predicted_reg_if;
     logic br_predicted_reg_id;
@@ -108,7 +112,15 @@ module top(
     assign ALU_in2=(Bsel_reg_id)?imm_reg_id : ALU_inB;
     assign ALU_in1=(Asel_reg_id)?pc_reg_id:ALU_inA;
 
-    assign mispredict_i =  br_predicted_reg_id^(exe_br_taken | PCsel_reg_id);  // PCsel_reg_id
+    // jalr clears bit 0 of its target
+    assign exe_target = (opcode_reg_id==7'b1100111)?{ALU_out[31:1],1'b0}:ALU_out;
+
+    // wrong direction, or right direction but wrong target
+    assign mispredict_i = (br_predicted_reg_id^(exe_br_taken | PCsel_reg_id)) ||
+                          (br_predicted_reg_id && (target_address_reg_id != exe_target));
+
+    // jal/jalr write back pc+4, not the ALU output
+    assign fwd_mem = (WBsel_reg_mem==2'b10)?pc_reg_mem+4:alu_out_reg_mem;
     
     // assign imem_address=(br_predicted)?target_address:pc_if;
 
@@ -118,7 +130,7 @@ module top(
     begin
         if((mispredict_i && exe_br_taken) || (mispredict_i && PCsel_reg_id) )
         begin
-            next_addr = ALU_out;
+            next_addr = exe_target;
         end
         else if (mispredict_i && ~exe_br_taken) //  
         begin
@@ -149,7 +161,7 @@ module top(
         .BrEq(BrEq),
         .BrLt(BrLt),
         .MemRead(MemRead),
-        .funct3(funct3_reg_id)
+        .funct3(instruction_reg_if[14:12])
         );
         
     fwd_logic fwd(
@@ -199,7 +211,7 @@ module top(
     .PCsel(PCsel_reg_id),
     .pc_i(pc_if),
     .exe_pc_i(pc_reg_id),
-    .exe_target_addr_i(ALU_out),
+    .exe_target_addr_i(exe_target),
     .opcode_i(instruction[6:0]),
     .exe_opcode_i(opcode_reg_id),
     .exe_mispredict_i(mispredict_i),
@@ -228,12 +240,14 @@ module top(
         .index_ght_out(index_ght_out),
         .index_lht_out(index_lht_out),
         .br_predicted(br_predicted),
+        .target_address(target_address),
         .instruction_reg_if(instruction_reg_if),
         .funct3_reg_if(funct3_reg_if),
         .pc_reg_if(pc_reg_if),
         .index_ght_out_reg_if(index_ght_out_reg_if),
         .index_lht_out_reg_if(index_lht_out_reg_if),
-        .br_predicted_reg_if(br_predicted_reg_if)
+        .br_predicted_reg_if(br_predicted_reg_if),
+        .target_address_reg_if(target_address_reg_if)
         );
 
     Immediate_gen immediate (
@@ -289,6 +303,7 @@ module top(
         .index_ght_out(index_ght_out_reg_if),
         .index_lht_out(index_lht_out_reg_if),
         .br_predicted(br_predicted_reg_if),
+        .target_address(target_address_reg_if),
         .BrUn_reg_id(BrUn_reg_id),
         .RegWEn_reg_id(RegWEn_reg_id),
         .Asel_reg_id(Asel_reg_id),
@@ -310,13 +325,14 @@ module top(
         .index_ght_out_reg_id(index_ght_out_reg_id),
         .index_lht_out_reg_id(index_lht_out_reg_id),
         .br_predicted_reg_id(br_predicted_reg_id),
+        .target_address_reg_id(target_address_reg_id),
         .opcode_reg_id(opcode_reg_id)
     );
 
     fwd_mux fwd_A_mux (
         .sel(fwd_A),
         .in1(dataW),
-        .in2(alu_out_reg_mem),
+        .in2(fwd_mem),
         .in3(data1_reg_id),
         .out(ALU_inA)
     );
@@ -324,7 +340,7 @@ module top(
     fwd_mux fwd_B_mux (
         .sel(fwd_B),
         .in1(dataW),
-        .in2(alu_out_reg_mem),
+        .in2(fwd_mem),
         .in3(data2_reg_id),
         .out(ALU_inB)
     );

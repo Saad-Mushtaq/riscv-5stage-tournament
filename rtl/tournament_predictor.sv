@@ -108,7 +108,7 @@ branch_target_buffer#(32,6,24,32,3) btb(
     .exe_pc_i(exe_pc_i),
     .exec_op_i(exe_opcode_i),
     .exe_target_addr_i(target_address),
-    .exe_mispredict_i(exe_mispredict_i),
+    .exe_mispredict_i(exe_mispredict_i && (exe_br_taken_i || PCsel)),   // a not-taken branch has no target to store
     .pre_target_addr_o(pre_target_addr_o),
     .hit_o(hit_btb)
 );

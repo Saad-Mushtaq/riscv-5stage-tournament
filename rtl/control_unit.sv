@@ -76,7 +76,7 @@ end
 else if(S_type)
 begin
     BrUn=1'bx;
-    //PCsel=1'b0;
+    PCsel=1'b0;
     Immsel=3'b010;
     RegWEn=1'b0;
     Asel=1'b0;
