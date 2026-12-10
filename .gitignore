@@ -1,0 +1,19 @@
+# Verification tools and build output (dv/setup.sh reinstalls the tools)
+dv/tools/
+dv/build/
+dv/*.patch
+
+# Xcelium and SimVision output
+sim/xcelium.d/
+sim/waves.shm/
+sim/.simvision/
+sim/.symbol*
+sim/*.diag
+sim/xrun.*
+sim/qaLog.txt
+sim/trace_core_*.log
+sim/scripts/*.csv
+sim/scripts/regr.log
+
+__pycache__/
+.claude/

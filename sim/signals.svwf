@@ -1,0 +1,209 @@
+
+#
+# Mnemonic Maps
+#
+mmap new  -reuse -name {Boolean as Logic} -radix %b -contents {{%c=FALSE -edgepriority 1 -shape low}
+{%c=TRUE -edgepriority 1 -shape high}}
+mmap new  -reuse -name {Example Map} -radix %x -contents {{%b=11???? -bgcolor orange -label REG:%x -linecolor yellow -shape bus}
+{%x=1F -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=2C -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=* -label %x -linecolor gray -shape bus}}
+
+array unset createdGroup
+array set createdGroup {}
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.DMEM.DM_DEPTH}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.DMEM.DM_WIDTH}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.DMEM.MemRW}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.DMEM.MemRead}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.DMEM.addr[31:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.DMEM.byte_sel[1:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.DMEM.clk}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.DMEM.dataR[31:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.DMEM.dataW[31:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.DMEM.data_memory[0:2047]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.DMEM.funct3[2:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.DMEM.i}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.DMEM.mem_addr[31:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.DMEM.out_8bits[7:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.DMEM.out_8bits_e[31:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.DMEM.out_16bits[15:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.DMEM.out_16bits_e[31:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.DMEM.out_32bits_e[31:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.IMEM.IMEM_DEPTH}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.IMEM.addr[31:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.IMEM.instr[31:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.IMEM.instr_mem[0:131071]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.IMEM.pc_addr[31:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.PC.PROG_VALUE}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.PC.adress[31:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.PC.adress_jump[31:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.PC.clk}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.PC.next_addr[31:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.PC.reset}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.PC.stall}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.hazard.MemRead}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.hazard.PCsel}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.hazard.flush}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.hazard.mispredict_i}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.hazard.rs1[4:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.hazard.rs2[4:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.hazard.rsw_reg_id[4:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.hazard.stall}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.reg_f.DEPTH}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.reg_f.REGF_WIDTH}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.reg_f.RegWEn}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.reg_f.clk}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.reg_f.data1[31:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.reg_f.data2[31:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.reg_f.dataW[31:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.reg_f.i}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.reg_f.register_file[0:31]}]}
+	} ]]
+waveform hierarchy expand $id
+set id2 [lindex [waveform hierarchy content $id] 5]
+waveform format $id2 -radix %d
+set id2 [lindex [waveform hierarchy content $id] 6]
+waveform format $id2 -radix %d
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.reg_f.reset}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.reg_f.rs1[4:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.reg_f.rs2[4:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.reg_f.rsW[4:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.br_ctrl.BrEq}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.br_ctrl.BrLt}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.br_ctrl.PCsel_in}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.br_ctrl.PCsel_out}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.br_ctrl.br_flag}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.br_ctrl.br_taken}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.br_ctrl.funct3[2:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.branch.A[31:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.branch.B[31:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.branch.BrEq}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.branch.BrLt}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {top_tb.DUT.branch.BrUn}]}
+	} ]]
+
+waveform xview limits 0 640000ps
